@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Project</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="/">
+            🛡 KPK Crime AI
+        </a>
+
+        <button class="navbar-toggler"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse"
+             id="menu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/dashboard">Dashboard</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/prediction">Prediction</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="/about">About</a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- ================= HEADER ================= -->
+
+<section class="hero">
+
+<div class="container text-center">
+
+<h1>
+
+About This Project
+
+</h1>
+
+<p class="lead">
+
+Machine Learning for Crime Rate Prediction in
+Khyber Pakhtunkhwa (KPK)
+
+</p>
+
+</div>
+
+</section>
+
+<!-- ================= PROJECT OVERVIEW ================= -->
+
+<div class="container py-5">
+
+<div class="row">
+
+<div class="col-lg-6">
+
+<h2>
+
+Project Overview
+
+</h2>
+
+<p>
+
+This project predicts future crime rates in the
+Khyber Pakhtunkhwa (KPK) province using
+Machine Learning techniques.
+
+</p>
+
+<p>
+
+Historical crime statistics from 2010–2015 were
+used to train predictive models and generate
+crime forecasts up to the year 2026.
+
+</p>
+
+</div>
+
+<div class="col-lg-6">
+
+<img
+
+src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+
+class="img-fluid">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= DATASET ================= -->
+
+<div class="container pb-5">
+
+<div class="card shadow border-0">
+
+<div class="card-body p-5">
+
+<h3>
+
+📊 Dataset
+
+</h3>
+
+<hr>
+
+<ul>
+
+<li>Province: Khyber Pakhtunkhwa (KPK)</li>
+
+<li>Years: 2010 – 2015</li>
+
+<li>33 Crime Categories</li>
+
+<li>Crime Rate per 100,000 Population</li>
+
+<li>Forecast: 2016 – 2026</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= MODELS ================= -->
+
+<div class="container pb-5">
+
+<h2 class="text-center mb-4">
+
+Machine Learning Models
+
+</h2>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<div class="card shadow h-100">
+
+<div class="card-body">
+
+<h3>
+
+📈 Linear Regression
+
+</h3>
+
+<p>
+
+Linear Regression predicts crime trends using
+a straight-line relationship between year,
+crime category and crime rate.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="card shadow h-100">
+
+<div class="card-body">
+
+<h3>
+
+🌲 Random Forest
+
+</h3>
+
+<p>
+
+Random Forest combines many decision trees to
+capture complex relationships in crime data.
+It achieved better prediction performance than
+Linear Regression.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= TECHNOLOGIES ================= -->
+
+<div class="container pb-5">
+
+<div class="card shadow border-0">
+
+<div class="card-body p-5">
+
+<h3>
+
+💻 Technologies Used
+
+</h3>
+
+<hr>
+
+<div class="row">
+
+<div class="col-md-4">
+
+<ul>
+
+<li>Python</li>
+
+<li>Flask</li>
+
+<li>Pandas</li>
+
+<li>NumPy</li>
+
+</ul>
+
+</div>
+
+<div class="col-md-4">
+
+<ul>
+
+<li>Scikit-Learn</li>
+
+<li>Random Forest</li>
+
+<li>Linear Regression</li>
+
+<li>Joblib</li>
+
+</ul>
+
+</div>
+
+<div class="col-md-4">
+
+<ul>
+
+<li>Bootstrap 5</li>
+
+<li>Chart.js</li>
+
+<li>HTML5</li>
+
+<li>CSS3</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= SDG ================= -->
+
+<div class="container pb-5">
+
+<div class="card border-0 shadow">
+
+<div class="card-body p-5 text-center">
+
+<h2>
+
+🌍 Sustainable Development Goal 16
+
+</h2>
+
+<p>
+
+This project supports
+
+<strong>
+
+Peace, Justice and Strong Institutions
+
+</strong>
+
+by helping decision-makers understand crime
+patterns through predictive analytics.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<div class="container text-center">
+
+<p>
+
+KPK Crime Rate Prediction System
+
+</p>
+
+<p>
+
+Developed using Flask, Python and Machine Learning
+
+</p>
+
+</div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

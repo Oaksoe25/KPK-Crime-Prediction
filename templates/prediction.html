@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crime Prediction</title>
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Main CSS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<!-- ====================== NAVBAR ====================== -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="/">
+            🛡 KPK Crime AI
+        </a>
+
+        <button class="navbar-toggler"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse"
+             id="menu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/dashboard">Dashboard</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="/prediction">
+                        Prediction
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/about">About</a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- ====================== HEADER ====================== -->
+
+<section class="hero">
+
+<div class="container text-center">
+
+<h1>
+
+Crime Rate Prediction
+
+</h1>
+
+<p class="lead">
+
+Predict future crime rates using the trained
+Random Forest Machine Learning model.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- ====================== FORM ====================== -->
+
+<div class="container my-5">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-7">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h3 class="mb-4 text-center">
+
+Prediction Form
+
+</h3>
+
+<!-- Crime -->
+
+<div class="mb-4">
+
+<label class="form-label">
+
+Crime Type
+
+</label>
+
+<select
+id="crime"
+class="form-select">
+
+{% for crime in crimes %}
+
+<option value="{{ crime }}">
+
+{{ crime }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<!-- Year -->
+
+<div class="mb-4">
+
+<label class="form-label">
+
+Prediction Year
+
+</label>
+
+<input
+id="year"
+type="number"
+class="form-control"
+min="2016"
+max="2035"
+value="2026">
+
+</div>
+
+<!-- Button -->
+
+<div class="d-grid">
+
+<button
+class="btn btn-success btn-lg"
+onclick="predictCrime()">
+
+<i class="bi bi-cpu"></i>
+
+Predict Crime Rate
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ====================== RESULT ====================== -->
+
+<div class="container mb-5">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-7">
+
+<div
+id="resultCard"
+class="card shadow border-0 d-none">
+
+<div class="card-body p-5">
+
+<h3 class="text-center mb-4">
+
+Prediction Result
+
+</h3>
+
+<hr>
+
+<h5>
+
+Crime Type
+
+</h5>
+
+<p id="crimeResult"></p>
+
+<h5>
+
+Prediction Year
+
+</h5>
+
+<p id="yearResult"></p>
+
+<h5>
+
+Predicted Crime Rate
+
+</h5>
+
+<h2
+id="predictionResult"
+class="text-primary">
+
+--
+
+</h2>
+
+<h5 class="mt-4">
+
+Risk Level
+
+</h5>
+
+<span
+id="riskBadge"
+class="badge fs-6 bg-secondary">
+
+Unknown
+
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ====================== FOOTER ====================== -->
+
+<footer>
+
+<div class="container text-center">
+
+<p>
+
+KPK Crime Prediction System
+
+</p>
+
+</div>
+
+</footer>
+
+<!-- Bootstrap -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Prediction JS -->
+
+<script src="{{ url_for('static', filename='js/predict.js') }}"></script>
+
+</body>
+
+</html>

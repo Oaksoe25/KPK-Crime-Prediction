@@ -1,0 +1,433 @@
+/* ===============================
+   Google Font
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ===============================
+   General
+================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:#f4f7fc;
+
+    color:#333;
+
+    overflow-x:hidden;
+
+}
+
+a{
+
+    text-decoration:none;
+
+}
+
+section{
+
+    padding:70px 0;
+
+}
+
+/* ===============================
+   Navbar
+================================= */
+
+.navbar{
+
+    background:#0f172a !important;
+
+    padding:18px 0;
+
+}
+
+.navbar-brand{
+
+    font-size:26px;
+
+    font-weight:700;
+
+}
+
+.nav-link{
+
+    color:white !important;
+
+    margin-left:20px;
+
+    transition:.3s;
+
+}
+
+.nav-link:hover{
+
+    color:#38bdf8 !important;
+
+}
+
+/* ===============================
+   Hero
+================================= */
+
+.hero{
+
+    background:linear-gradient(135deg,#0f172a,#1d4ed8);
+
+    color:white;
+
+    min-height:90vh;
+
+    display:flex;
+
+    align-items:center;
+
+}
+
+.hero h1{
+
+    font-size:56px;
+
+    font-weight:700;
+
+    line-height:1.2;
+
+}
+
+.hero p{
+
+    font-size:20px;
+
+    color:#dbeafe;
+
+}
+
+.hero-img{
+
+    width:85%;
+
+    animation:float 4s ease-in-out infinite;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0px);
+
+}
+
+50%{
+
+transform:translateY(-15px);
+
+}
+
+100%{
+
+transform:translateY(0px);
+
+}
+
+}
+
+/* ===============================
+   Buttons
+================================= */
+
+.btn{
+
+    padding:14px 32px;
+
+    border-radius:10px;
+
+    font-weight:600;
+
+}
+
+.btn-success{
+
+    background:#10b981;
+
+    border:none;
+
+}
+
+.btn-success:hover{
+
+    background:#059669;
+
+}
+
+.btn-outline-light:hover{
+
+    color:#0f172a;
+
+}
+
+/* ===============================
+   Statistic Cards
+================================= */
+
+.stat-card{
+
+    border:none;
+
+    border-radius:15px;
+
+    transition:.35s;
+
+    overflow:hidden;
+
+}
+
+.stat-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+
+}
+
+.stat-card .card-body{
+
+    padding:35px;
+
+}
+
+.stat-card h1{
+
+    font-size:48px;
+
+    font-weight:700;
+
+    color:#2563eb;
+
+}
+
+.stat-card p{
+
+    margin-top:10px;
+
+    color:#555;
+
+    font-size:18px;
+
+}
+
+/* ===============================
+   Feature Cards
+================================= */
+
+.feature-card{
+
+    border:none;
+
+    border-radius:18px;
+
+    transition:.3s;
+
+}
+
+.feature-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+
+}
+
+.feature-card .card-body{
+
+    padding:40px;
+
+}
+
+.feature-card h3{
+
+    font-size:50px;
+
+}
+
+.feature-card h4{
+
+    margin-top:20px;
+
+    margin-bottom:20px;
+
+    font-weight:600;
+
+}
+
+.feature-card p{
+
+    color:#666;
+
+    line-height:1.7;
+
+}
+
+/* ===============================
+   About Section
+================================= */
+
+.about-section{
+
+    background:white;
+
+}
+
+.about-section h2{
+
+    font-weight:700;
+
+    margin-bottom:25px;
+
+}
+
+.about-section p{
+
+    line-height:1.8;
+
+    color:#555;
+
+}
+
+.about-img{
+
+    width:80%;
+
+}
+
+/* ===============================
+   Footer
+================================= */
+
+footer{
+
+    background:#0f172a;
+
+    color:white;
+
+    padding:35px 0;
+
+}
+
+footer h5{
+
+    margin-bottom:15px;
+
+}
+
+footer p{
+
+    margin-bottom:8px;
+
+    color:#cbd5e1;
+
+}
+
+/* ===============================
+   Responsive
+================================= */
+
+@media(max-width:992px){
+
+.hero{
+
+text-align:center;
+
+padding-top:70px;
+
+}
+
+.hero h1{
+
+font-size:42px;
+
+}
+
+.hero-img{
+
+margin-top:40px;
+
+width:70%;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.hero h1{
+
+font-size:34px;
+
+}
+
+.hero p{
+
+font-size:17px;
+
+}
+
+.stat-card{
+
+margin-bottom:20px;
+
+}
+
+.feature-card{
+
+margin-bottom:20px;
+
+}
+
+.about-img{
+
+margin-top:30px;
+
+}
+
+}
+
+@media(max-width:576px){
+
+.hero{
+
+padding:80px 20px;
+
+}
+
+.hero h1{
+
+font-size:30px;
+
+}
+
+.hero p{
+
+font-size:16px;
+
+}
+
+.btn{
+
+display:block;
+
+margin-bottom:15px;
+
+width:100%;
+
+}
+
+}

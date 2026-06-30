@@ -1,0 +1,367 @@
+/* ======================================
+   IMPORT FONT
+====================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ======================================
+   GENERAL
+====================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:#eef3f9;
+
+    color:#333;
+
+}
+
+/* ======================================
+   NAVBAR
+====================================== */
+
+.navbar{
+
+    background:#0f172a !important;
+
+    padding:18px 0;
+
+}
+
+.navbar-brand{
+
+    font-size:26px;
+
+    font-weight:700;
+
+}
+
+.nav-link{
+
+    color:white !important;
+
+    margin-left:20px;
+
+    transition:.3s;
+
+}
+
+.nav-link:hover{
+
+    color:#38bdf8 !important;
+
+}
+
+/* ======================================
+   HEADER
+====================================== */
+
+.dashboard-header{
+
+    background:linear-gradient(135deg,#1e3a8a,#2563eb);
+
+    color:white;
+
+    padding:70px 20px;
+
+}
+
+.dashboard-header h1{
+
+    font-size:46px;
+
+    font-weight:700;
+
+}
+
+.dashboard-header p{
+
+    font-size:18px;
+
+    opacity:.9;
+
+}
+
+/* ======================================
+   SUMMARY CARDS
+====================================== */
+
+.summary-card{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:35px;
+
+    text-align:center;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+    transition:.35s;
+
+}
+
+.summary-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 20px 45px rgba(0,0,0,.15);
+
+}
+
+.summary-card h2{
+
+    color:#2563eb;
+
+    font-size:42px;
+
+    font-weight:700;
+
+}
+
+.summary-card p{
+
+    margin-top:12px;
+
+    color:#555;
+
+    font-size:18px;
+
+}
+
+/* ======================================
+   CHART CARDS
+====================================== */
+
+.chart-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.chart-card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 20px 40px rgba(0,0,0,.12);
+
+}
+
+.chart-card h3,
+.chart-card h4{
+
+    font-weight:600;
+
+    margin-bottom:20px;
+
+}
+
+canvas{
+
+    width:100% !important;
+
+    height:380px !important;
+
+}
+
+/* ======================================
+   PROJECT INFO
+====================================== */
+
+.chart-card ul{
+
+    padding-left:20px;
+
+}
+
+.chart-card li{
+
+    margin-bottom:12px;
+
+    font-size:17px;
+
+    color:#444;
+
+}
+
+/* ======================================
+   FOOTER
+====================================== */
+
+footer{
+
+    background:#0f172a;
+
+    color:white;
+
+    padding:25px 0;
+
+    margin-top:40px;
+
+}
+
+footer p{
+
+    margin:0;
+
+}
+
+/* ======================================
+   SCROLLBAR
+====================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#ddd;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#2563eb;
+
+    border-radius:20px;
+
+}
+
+/* ======================================
+   ANIMATION
+====================================== */
+
+.summary-card,
+.chart-card{
+
+    animation:fadeIn .7s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ======================================
+   RESPONSIVE
+====================================== */
+
+@media(max-width:992px){
+
+.dashboard-header{
+
+padding:60px 20px;
+
+}
+
+.dashboard-header h1{
+
+font-size:36px;
+
+}
+
+canvas{
+
+height:320px !important;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.summary-card{
+
+margin-bottom:20px;
+
+}
+
+.chart-card{
+
+margin-bottom:25px;
+
+}
+
+.dashboard-header h1{
+
+font-size:30px;
+
+}
+
+.dashboard-header p{
+
+font-size:16px;
+
+}
+
+canvas{
+
+height:280px !important;
+
+}
+
+}
+
+@media(max-width:576px){
+
+.dashboard-header{
+
+padding:50px 20px;
+
+}
+
+.dashboard-header h1{
+
+font-size:26px;
+
+}
+
+.summary-card h2{
+
+font-size:32px;
+
+}
+
+canvas{
+
+height:240px !important;
+
+}
+
+}

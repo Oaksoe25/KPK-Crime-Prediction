@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KPK Crime Analytics Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+</head>
+
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="/">
+            🛡 KPK Crime AI
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse"
+             id="navbarNav">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="/dashboard">
+                        Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/prediction">
+                        Prediction
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/about">
+                        About
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- ===================== PAGE HEADER ===================== -->
+
+<section class="dashboard-header">
+
+    <div class="container text-center">
+
+        <h1>
+
+            Crime Analytics Dashboard
+
+        </h1>
+
+        <p class="mt-3">
+
+            Analyze historical crime trends and explore
+            machine learning predictions for
+            Khyber Pakhtunkhwa Province.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ===================== SUMMARY CARDS ===================== -->
+
+<div class="container mt-5">
+
+    <div class="row g-4">
+
+        <!-- Crime Types -->
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="summary-card">
+
+                <h2>
+
+                    {{ total_crimes }}
+
+                </h2>
+
+                <p>
+
+                    Crime Types
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Dataset Records -->
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="summary-card">
+
+                <h2>
+
+                    {{ total_records }}
+
+                </h2>
+
+                <p>
+
+                    Dataset Records
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Average Crime -->
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="summary-card">
+
+                <h2>
+
+                    {{ avg_crime_rate }}
+
+                </h2>
+
+                <p>
+
+                    Average Crime Rate
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Highest Crime -->
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="summary-card">
+
+                <h2>
+
+                    {{ highest_rate }}
+
+                </h2>
+
+                <p>
+
+                    Highest Crime Rate
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================== CHART SECTION ===================== -->
+
+<div class="container my-5">
+
+    <div class="row">
+
+        <!-- Average Crime Trend -->
+
+        <div class="col-lg-8 mb-4">
+
+            <div class="chart-card">
+
+                <h4 class="mb-4">
+
+                    <i class="bi bi-graph-up-arrow"></i>
+
+                    Average Crime Rate by Year
+
+                </h4>
+
+                <canvas id="trendChart"></canvas>
+
+            </div>
+
+        </div>
+
+        <!-- Top Crimes -->
+
+        <div class="col-lg-4 mb-4">
+
+            <div class="chart-card">
+
+                <h4 class="mb-4">
+
+                    <i class="bi bi-bar-chart-fill"></i>
+
+                    Top 10 Crime Types
+
+                </h4>
+
+                <canvas id="topCrimeChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+        <!-- ===================== PIE CHART ===================== -->
+
+    <div class="row">
+
+        <div class="col-lg-6 mb-4">
+
+            <div class="chart-card">
+
+                <h4 class="mb-4">
+
+                    <i class="bi bi-pie-chart-fill"></i>
+
+                    Crime Distribution
+
+                </h4>
+
+                <canvas id="pieChart"></canvas>
+
+            </div>
+
+        </div>
+
+        <!-- ===================== PROJECT INFORMATION ===================== -->
+
+        <div class="col-lg-6 mb-4">
+
+            <div class="chart-card">
+
+                <h4 class="mb-4">
+
+                    <i class="bi bi-info-circle-fill"></i>
+
+                    Project Information
+
+                </h4>
+
+                <table class="table table-bordered">
+
+                    <tbody>
+
+                        <tr>
+
+                            <th>Dataset</th>
+
+                            <td>2010 - 2015</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Prediction</th>
+
+                            <td>2016 - 2026</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Province</th>
+
+                            <td>Khyber Pakhtunkhwa</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Crime Categories</th>
+
+                            <td>{{ total_crimes }}</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Machine Learning</th>
+
+                            <td>Random Forest</td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================== MODEL COMPARISON ===================== -->
+
+<div class="container mb-5">
+
+    <h2 class="text-center mb-4">
+
+        Machine Learning Models
+
+    </h2>
+
+    <div class="row">
+
+        <div class="col-md-6 mb-4">
+
+            <div class="chart-card h-100">
+
+                <h4>
+
+                    📈 Linear Regression
+
+                </h4>
+
+                <hr>
+
+                <p>
+
+                    A statistical model that predicts crime trends
+                    using a linear relationship between the year,
+                    crime type and crime rate.
+
+                </p>
+
+                <ul>
+
+                    <li>Simple Model</li>
+
+                    <li>Easy to Interpret</li>
+
+                    <li>Fast Training</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6 mb-4">
+
+            <div class="chart-card h-100">
+
+                <h4>
+
+                    🌲 Random Forest
+
+                </h4>
+
+                <hr>
+
+                <p>
+
+                    An ensemble learning model using multiple
+                    decision trees. It achieved the highest
+                    prediction accuracy in this project.
+
+                </p>
+
+                <ul>
+
+                    <li>Higher Accuracy</li>
+
+                    <li>Captures Complex Patterns</li>
+
+                    <li>Best Performing Model</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================== SDG ===================== -->
+
+<div class="container mb-5">
+
+    <div class="chart-card text-center">
+
+        <h2>
+
+            🌍 Sustainable Development Goal 16
+
+        </h2>
+
+        <hr>
+
+        <p>
+
+            This project supports
+
+            <strong>
+
+                Peace, Justice and Strong Institutions
+
+            </strong>
+
+            by providing predictive analytics that can assist
+            decision-makers in understanding future crime trends.
+
+        </p>
+
+    </div>
+
+</div>
+
+<!-- ===================== FOOTER ===================== -->
+
+<footer>
+
+    <div class="container text-center">
+
+        <h5>
+
+            KPK Crime Analytics Dashboard
+
+        </h5>
+
+        <p>
+
+            Built with Flask, Python, Scikit-Learn,
+            Bootstrap 5 and Chart.js
+
+        </p>
+
+        <p>
+
+            © 2026 All Rights Reserved
+
+        </p>
+
+    </div>
+
+</footer>
+
+<!-- ===================== PASS DATA TO JAVASCRIPT ===================== -->
+
+<script>
+
+const dashboardData = {{ {
+    "years": years,
+    "avg_rates": avg_rates,
+    "top_labels": top_labels,
+    "top_values": top_values,
+    "pie_labels": pie_labels,
+    "pie_values": pie_values
+} | tojson }};
+
+</script>
+
+<!-- ===================== CHART JAVASCRIPT ===================== -->
+
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+
+<!-- ===================== BOOTSTRAP ===================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
